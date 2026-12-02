@@ -1,0 +1,45 @@
+---
+title: "Conclusiones y referencias"
+subtitle: "La misma elipse, descrita de tres maneras"
+jupyter: python3
+---
+
+```{python}
+#| echo: false
+from pathlib import Path
+import json
+
+resultados = json.loads(Path("verificacion/resultados.json").read_text())
+```
+
+## Lo que explica la rotación
+
+En los ejes originales, el término $xy$ dificulta reconocer los semiejes. En los ejes girados, la ecuación $u^2/4+v^2=1$ muestra que la distancia del centro al vértice mayor es $2$ y al covértice es $1$. Al transformar los puntos al sistema original, la elipse recupera la inclinación de $30^\circ$.
+
+La suma de distancias a sus dos focos vale $2a=4$. En los puntos muestreados, la desviación máxima fue de `{python} f"{resultados['error_lugar_geometrico']:.2e}"`, compatible con el redondeo numérico. La escena 3D permite reconocer la misma curva allí donde la superficie alcanza la altura $z=0$.
+
+## Lo que mide la simulación
+
+Con `{python} f"{resultados['n_puntos']:,}"` puntos y la semilla `{python} resultados['semilla']`, Monte Carlo estimó un área de `{python} f"{resultados['area_estimada']:.3f}"` unidades cuadradas. Respecto al área exacta $2\pi$, el error relativo fue de `{python} f"{100*resultados['error_relativo']:.3f}"` %. Al cambiar la muestra, también cambia la estimación. La gráfica de convergencia permite ver esas fluctuaciones.
+
+## Trabajo asignado por integrante
+
+| Integrante | Parte del proyecto |
+|---|---|
+| Damian | Configuración del sitio, portada y funciones para clasificar y rotar la cónica. |
+| Gael | Cálculo del ángulo de rotación, la forma canónica y los elementos de la elipse. |
+| Juan | Gráficas 2D y 3D y comprobación de la rotación y las distancias a los focos. |
+| Marti | Estimación del área con Monte Carlo, análisis del error y conclusiones. |
+
+## Referencias del Taller de Cómputo
+- [Consigna y rúbrica del proyecto integrador](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_proyecto_integrador.html).
+- [Funciones: docstrings, argumentos, validación y pruebas](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_funciones.html).
+- [Cálculo simbólico con SymPy](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_sympy.html).
+- [Álgebra lineal con NumPy](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_algebra_lineal.html).
+- [Visualización de datos con Matplotlib](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_visualizacion.html).
+- [Gráficas interactivas con Plotly](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_visualizacion_plotly.html).
+- [Transformaciones geométricas y rotación de ejes](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_transformaciones.html).
+- [Números aleatorios y Monte Carlo](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_aleatorios.html).
+- [Geometría analítica en el espacio: operar, graficar y comprobar](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_geometria_espacio.html).
+- [Visualización III y publicación en GitHub Pages](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_visualizacion3d.html).
+- [Ejemplo de organización de la entrega](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/ejemplos/proyecto-conicas-ejemplo/docs/index.html).

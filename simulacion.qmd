@@ -1,0 +1,157 @@
+---
+title: "Área con Monte Carlo"
+subtitle: "Una estimación reproducible frente al área exacta"
+jupyter: python3
+---
+
+## Parámetros y valor exacto
+
+Seguimos el método de puntos aleatorios del capítulo de la clase. La
+elipse canónica tiene área
+
+$$A=\pi ab=2\pi.$$
+
+La rotación conserva el área porque su matriz tiene determinante uno.
+Usamos el cuadrado $[-2.5,2.5]\times[-2.5,2.5]$, de área $25$, que
+contiene toda la elipse: al girar se conserva la norma y ningún punto
+supera la distancia del semieje mayor, $a=2$, al centro.
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+import json
+from pathlib import Path
+from datos import (R, N_CURVA, area_exacta, error_focal, error_rotacion,
+                   funcion, girada)
+
+SEMILLA = 2026
+N_PUNTOS = 200_000
+SEMILADO = 2.5
+AREA_CUADRADO = (2*SEMILADO)**2
+AREA_EXACTA = float(area_exacta)
+rng = np.random.default_rng(SEMILLA)
+Path("figuras").mkdir(exist_ok=True)
+Path("verificacion").mkdir(exist_ok=True)
+print("Semilla:", SEMILLA)
+print("Número de puntos:", N_PUNTOS)
+print("Área exacta:", area_exacta, "≈", AREA_EXACTA)
+```
+
+## Estimación
+
+Para esta elipse, el interior satisface $F(x,y)\le0$. La estimación es
+
+$$\widehat{A}=A_{\rm cuadrado}
+\frac{N_{\rm dentro}}{N_{\rm total}}.$$
+
+```{python}
+px = rng.uniform(-SEMILADO, SEMILADO, N_PUNTOS)
+py = rng.uniform(-SEMILADO, SEMILADO, N_PUNTOS)
+dentro = funcion(px, py) <= 0
+area_estimada = AREA_CUADRADO * dentro.mean()
+error_absoluto = abs(area_estimada - AREA_EXACTA)
+error_relativo = error_absoluto / AREA_EXACTA
+print("Puntos dentro:", dentro.sum())
+print("Área estimada:", area_estimada)
+print("Error absoluto:", error_absoluto)
+print("Error relativo (%):", 100*error_relativo)
+```
+
+Con `{python} f"{N_PUNTOS:,}"` puntos, la estimación calculada es
+`{python} f"{area_estimada:.6f}"` unidades cuadradas. El error absoluto es
+`{python} f"{error_absoluto:.6f}"` y el relativo es
+`{python} f"{100*error_relativo:.3f}"` por ciento.
+Estos textos se actualizan al volver a ejecutar el documento.
+
+```{python}
+#| label: fig-dardos
+#| fig-cap: "Primeros 5,000 puntos de la simulación: los verdes caen dentro de la elipse. La clasificación utiliza la ecuación original."
+m = 5000
+fig, ax = plt.subplots(figsize=(6, 6))
+ax.scatter(px[:m][~dentro[:m]], py[:m][~dentro[:m]], s=3,
+           color="#d1dbde", label="Fuera")
+ax.scatter(px[:m][dentro[:m]], py[:m][dentro[:m]], s=3,
+           color="#116c73", label="Dentro")
+ax.plot(girada[0], girada[1], color="#c44841", linewidth=1.5,
+        label="Frontera de la elipse")
+ax.set(xlim=(-SEMILADO,SEMILADO), ylim=(-SEMILADO,SEMILADO),
+       xlabel="x", ylabel="y", title="Área mediante puntos aleatorios")
+ax.set_aspect("equal")
+ax.legend(loc="upper left", fontsize=9)
+fig.tight_layout()
+fig.savefig("figuras/monte-carlo-puntos.png", dpi=180)
+plt.show()
+```
+
+La @fig-dardos muestra los primeros 5,000 puntos. La estimación utiliza la muestra completa.
+
+## Convergencia
+
+Para comparar tamaños de muestra, usamos prefijos de una misma muestra
+reproducible. La suma acumulada permite saber cuántos puntos han caído
+dentro tras cada lanzamiento.
+
+```{python}
+tamanos = np.unique(np.round(np.logspace(2, np.log10(N_PUNTOS), 16)).astype(int))
+cuenta_acumulada = np.cumsum(dentro)
+estimaciones = AREA_CUADRADO * cuenta_acumulada[tamanos-1] / tamanos
+errores = np.abs(estimaciones - AREA_EXACTA)
+print("n | área estimada | error absoluto")
+for n, estimacion, error in zip(tamanos, estimaciones, errores):
+    print(f"{n:6d} | {estimacion:.6f} | {error:.6f}")
+```
+
+```{python}
+#| label: fig-convergencia
+#| fig-cap: "Izquierda: estimación acumulada y área exacta. Derecha: error absoluto frente al número de puntos. Las fluctuaciones son propias del muestreo aleatorio."
+fig, axs = plt.subplots(1, 2, figsize=(11, 4.2))
+axs[0].semilogx(tamanos, estimaciones, "o-", color="#116c73", label="Estimación")
+axs[0].axhline(AREA_EXACTA, color="#c44841", linestyle="--", label="$2\\pi$")
+axs[0].set(xlabel="Número de puntos", ylabel="Área estimada", title="Estimación acumulada")
+axs[0].legend()
+axs[0].grid(alpha=0.25)
+# Un error exactamente cero no puede representarse en un eje logarítmico.
+positivos = errores > 0
+axs[1].loglog(tamanos[positivos], errores[positivos], "o-", color="#116c73", label="Error absoluto")
+axs[1].loglog(tamanos, 3/np.sqrt(tamanos), "--", color="#c96b31",
+             label="Referencia proporcional a $1/\\sqrt{n}$")
+axs[1].set(xlabel="Número de puntos", ylabel="Error absoluto", title="Convergencia con fluctuaciones")
+axs[1].legend(fontsize=8)
+axs[1].grid(alpha=0.25)
+fig.tight_layout()
+fig.savefig("figuras/monte-carlo-convergencia.png", dpi=180)
+plt.show()
+```
+
+La @fig-convergencia permite comparar el resultado con el área exacta.
+El error no tiene por qué bajar en cada punto de la gráfica. La referencia
+inversa a la raíz del tamaño muestral indica la escala de fluctuaciones,
+no una igualdad ni una garantía de monotonía para esta realización.
+
+## Comprobaciones y registro reproducible
+
+```{python}
+assert len(px) == N_PUNTOS and len(py) == N_PUNTOS
+assert 0 < area_estimada < AREA_CUADRADO
+assert np.isclose(estimaciones[-1], area_estimada)
+assert np.isclose(np.linalg.det(R), 1)
+# Prueba de reproducibilidad: mismos puntos con la misma semilla.
+repeticion = np.random.default_rng(SEMILLA)
+assert np.array_equal(px, repeticion.uniform(-SEMILADO, SEMILADO, N_PUNTOS))
+assert np.array_equal(py, repeticion.uniform(-SEMILADO, SEMILADO, N_PUNTOS))
+registro = {
+    "equipo": 1, "semilla": SEMILLA, "n_puntos": N_PUNTOS,
+    "area_exacta": AREA_EXACTA, "area_estimada": float(area_estimada),
+    "error_absoluto": float(error_absoluto), "error_relativo": float(error_relativo),
+    "puntos_curva": N_CURVA, "error_rotacion": float(error_rotacion),
+    "error_lugar_geometrico": float(error_focal)
+}
+Path("verificacion/resultados.json").write_text(json.dumps(registro, indent=2), encoding="utf-8")
+print("Reproducibilidad y registro: correctos")
+```
+
+## Referencia de clase
+
+Se utilizaron los ejemplos de
+[Monte Carlo, convergencia y documentación de simulaciones](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_aleatorios.html)
+y la [conservación del área por rotación](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_transformaciones.html).
