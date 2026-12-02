@@ -1,7 +1,43 @@
 project:
   type: website
   output-dir: docs
-  render: [index.qmd]
+  render:
+    - analisis.qmd
+    - visualizacion.qmd
+    - simulacion.qmd
+    - index.qmd
+    - conclusiones.qmd
+  post-render: copiar_recursos.py
+  resources:
+    - .nojekyll
+    - funciones.py
+    - datos.py
 website:
   title: "Atlas de cónicas"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Inicio
+      - href: analisis.qmd
+        text: Análisis
+      - href: visualizacion.qmd
+        text: Visualización
+      - href: simulacion.qmd
+        text: Monte Carlo
+      - href: conclusiones.qmd
+        text: Conclusiones
+  page-footer: "Equipo 1 · Geometría Analítica y Taller de Cómputo"
 lang: es
+format:
+  html:
+    theme: cosmo
+    css: estilos.css
+    toc: true
+    code-copy: true
+    embed-resources: true
+    fig-width: 7
+    fig-height: 5
+execute:
+  error: false
+  warning: false
+  cache: false

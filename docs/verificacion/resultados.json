@@ -1,0 +1,12 @@
+{
+  "equipo": 1,
+  "semilla": 2026,
+  "n_puntos": 200000,
+  "area_exacta": 6.283185307179586,
+  "area_estimada": 6.261,
+  "error_absoluto": 0.02218530717958611,
+  "error_relativo": 0.0035309013016432446,
+  "puntos_curva": 720,
+  "error_rotacion": 1.0658141036401503e-14,
+  "error_lugar_geometrico": 8.881784197001252e-16
+}

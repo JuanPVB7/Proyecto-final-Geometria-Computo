@@ -1,9 +1,212 @@
 [
   {
+    "objectID": "conclusiones.html",
+    "href": "conclusiones.html",
+    "title": "Conclusiones y referencias",
+    "section": "",
+    "text": "En los ejes originales, el término \\(xy\\) dificulta reconocer los semiejes. En los ejes girados, la ecuación \\(u^2/4+v^2=1\\) muestra que la distancia del centro al vértice mayor es \\(2\\) y al covértice es \\(1\\). Al transformar los puntos al sistema original, la elipse recupera la inclinación de \\(30^\\circ\\).\nLa suma de distancias a sus dos focos vale \\(2a=4\\). En los puntos muestreados, la desviación máxima fue de 8.88e-16, compatible con el redondeo numérico. La escena 3D permite reconocer la misma curva allí donde la superficie alcanza la altura \\(z=0\\)."
+  },
+  {
+    "objectID": "conclusiones.html#lo-que-explica-la-rotación",
+    "href": "conclusiones.html#lo-que-explica-la-rotación",
+    "title": "Conclusiones y referencias",
+    "section": "",
+    "text": "En los ejes originales, el término \\(xy\\) dificulta reconocer los semiejes. En los ejes girados, la ecuación \\(u^2/4+v^2=1\\) muestra que la distancia del centro al vértice mayor es \\(2\\) y al covértice es \\(1\\). Al transformar los puntos al sistema original, la elipse recupera la inclinación de \\(30^\\circ\\).\nLa suma de distancias a sus dos focos vale \\(2a=4\\). En los puntos muestreados, la desviación máxima fue de 8.88e-16, compatible con el redondeo numérico. La escena 3D permite reconocer la misma curva allí donde la superficie alcanza la altura \\(z=0\\)."
+  },
+  {
+    "objectID": "conclusiones.html#lo-que-mide-la-simulación",
+    "href": "conclusiones.html#lo-que-mide-la-simulación",
+    "title": "Conclusiones y referencias",
+    "section": "Lo que mide la simulación",
+    "text": "Lo que mide la simulación\nCon 200,000 puntos y la semilla 2026, Monte Carlo estimó un área de 6.261 unidades cuadradas. Respecto al área exacta \\(2\\pi\\), el error relativo fue de 0.353 %. Al cambiar la muestra, también cambia la estimación. La gráfica de convergencia permite ver esas fluctuaciones."
+  },
+  {
+    "objectID": "conclusiones.html#trabajo-asignado-por-integrante",
+    "href": "conclusiones.html#trabajo-asignado-por-integrante",
+    "title": "Conclusiones y referencias",
+    "section": "Trabajo asignado por integrante",
+    "text": "Trabajo asignado por integrante\n\n\n\n\n\n\n\nIntegrante\nParte del proyecto\n\n\n\n\nDamian\nConfiguración del sitio, portada y funciones para clasificar y rotar la cónica.\n\n\nGael\nCálculo del ángulo de rotación, la forma canónica y los elementos de la elipse.\n\n\nJuan\nGráficas 2D y 3D y comprobación de la rotación y las distancias a los focos.\n\n\nMarti\nEstimación del área con Monte Carlo, análisis del error y conclusiones."
+  },
+  {
+    "objectID": "conclusiones.html#referencias-del-taller-de-cómputo",
+    "href": "conclusiones.html#referencias-del-taller-de-cómputo",
+    "title": "Conclusiones y referencias",
+    "section": "Referencias del Taller de Cómputo",
+    "text": "Referencias del Taller de Cómputo\n\nConsigna y rúbrica del proyecto integrador.\nFunciones: docstrings, argumentos, validación y pruebas.\nCálculo simbólico con SymPy.\nÁlgebra lineal con NumPy.\nVisualización de datos con Matplotlib.\nGráficas interactivas con Plotly.\nTransformaciones geométricas y rotación de ejes.\nNúmeros aleatorios y Monte Carlo.\nGeometría analítica en el espacio: operar, graficar y comprobar.\nVisualización III y publicación en GitHub Pages.\nEjemplo de organización de la entrega."
+  },
+  {
+    "objectID": "simulacion.html",
+    "href": "simulacion.html",
+    "title": "Área con Monte Carlo",
+    "section": "",
+    "text": "Seguimos el método de puntos aleatorios del capítulo de la clase. La elipse canónica tiene área\n\\[A=\\pi ab=2\\pi.\\]\nLa rotación conserva el área porque su matriz tiene determinante uno. Usamos el cuadrado \\([-2.5,2.5]\\times[-2.5,2.5]\\), de área \\(25\\), que contiene toda la elipse: al girar se conserva la norma y ningún punto supera la distancia del semieje mayor, \\(a=2\\), al centro.\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport json\nfrom pathlib import Path\nfrom datos import (R, N_CURVA, area_exacta, error_focal, error_rotacion,\n                   funcion, girada)\n\nSEMILLA = 2026\nN_PUNTOS = 200_000\nSEMILADO = 2.5\nAREA_CUADRADO = (2*SEMILADO)**2\nAREA_EXACTA = float(area_exacta)\nrng = np.random.default_rng(SEMILLA)\nPath(\"figuras\").mkdir(exist_ok=True)\nPath(\"verificacion\").mkdir(exist_ok=True)\nprint(\"Semilla:\", SEMILLA)\nprint(\"Número de puntos:\", N_PUNTOS)\nprint(\"Área exacta:\", area_exacta, \"≈\", AREA_EXACTA)\n\nSemilla: 2026\nNúmero de puntos: 200000\nÁrea exacta: 2*pi ≈ 6.283185307179586"
+  },
+  {
+    "objectID": "simulacion.html#parámetros-y-valor-exacto",
+    "href": "simulacion.html#parámetros-y-valor-exacto",
+    "title": "Área con Monte Carlo",
+    "section": "",
+    "text": "Seguimos el método de puntos aleatorios del capítulo de la clase. La elipse canónica tiene área\n\\[A=\\pi ab=2\\pi.\\]\nLa rotación conserva el área porque su matriz tiene determinante uno. Usamos el cuadrado \\([-2.5,2.5]\\times[-2.5,2.5]\\), de área \\(25\\), que contiene toda la elipse: al girar se conserva la norma y ningún punto supera la distancia del semieje mayor, \\(a=2\\), al centro.\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport json\nfrom pathlib import Path\nfrom datos import (R, N_CURVA, area_exacta, error_focal, error_rotacion,\n                   funcion, girada)\n\nSEMILLA = 2026\nN_PUNTOS = 200_000\nSEMILADO = 2.5\nAREA_CUADRADO = (2*SEMILADO)**2\nAREA_EXACTA = float(area_exacta)\nrng = np.random.default_rng(SEMILLA)\nPath(\"figuras\").mkdir(exist_ok=True)\nPath(\"verificacion\").mkdir(exist_ok=True)\nprint(\"Semilla:\", SEMILLA)\nprint(\"Número de puntos:\", N_PUNTOS)\nprint(\"Área exacta:\", area_exacta, \"≈\", AREA_EXACTA)\n\nSemilla: 2026\nNúmero de puntos: 200000\nÁrea exacta: 2*pi ≈ 6.283185307179586"
+  },
+  {
+    "objectID": "simulacion.html#estimación",
+    "href": "simulacion.html#estimación",
+    "title": "Área con Monte Carlo",
+    "section": "Estimación",
+    "text": "Estimación\nPara esta elipse, el interior satisface \\(F(x,y)\\le0\\). La estimación es\n\\[\\widehat{A}=A_{\\rm cuadrado}\n\\frac{N_{\\rm dentro}}{N_{\\rm total}}.\\]\n\npx = rng.uniform(-SEMILADO, SEMILADO, N_PUNTOS)\npy = rng.uniform(-SEMILADO, SEMILADO, N_PUNTOS)\ndentro = funcion(px, py) &lt;= 0\narea_estimada = AREA_CUADRADO * dentro.mean()\nerror_absoluto = abs(area_estimada - AREA_EXACTA)\nerror_relativo = error_absoluto / AREA_EXACTA\nprint(\"Puntos dentro:\", dentro.sum())\nprint(\"Área estimada:\", area_estimada)\nprint(\"Error absoluto:\", error_absoluto)\nprint(\"Error relativo (%):\", 100*error_relativo)\n\nPuntos dentro: 50088\nÁrea estimada: 6.261\nError absoluto: 0.02218530717958611\nError relativo (%): 0.35309013016432444\n\n\nCon 200,000 puntos, la estimación calculada es 6.261000 unidades cuadradas. El error absoluto es 0.022185 y el relativo es 0.353 por ciento. Estos textos se actualizan al volver a ejecutar el documento.\n\nm = 5000\nfig, ax = plt.subplots(figsize=(6, 6))\nax.scatter(px[:m][~dentro[:m]], py[:m][~dentro[:m]], s=3,\n           color=\"#d1dbde\", label=\"Fuera\")\nax.scatter(px[:m][dentro[:m]], py[:m][dentro[:m]], s=3,\n           color=\"#116c73\", label=\"Dentro\")\nax.plot(girada[0], girada[1], color=\"#c44841\", linewidth=1.5,\n        label=\"Frontera de la elipse\")\nax.set(xlim=(-SEMILADO,SEMILADO), ylim=(-SEMILADO,SEMILADO),\n       xlabel=\"x\", ylabel=\"y\", title=\"Área mediante puntos aleatorios\")\nax.set_aspect(\"equal\")\nax.legend(loc=\"upper left\", fontsize=9)\nfig.tight_layout()\nfig.savefig(\"figuras/monte-carlo-puntos.png\", dpi=180)\nplt.show()\n\n\n\n\n\n\n\nFigura 1: Primeros 5,000 puntos de la simulación: los verdes caen dentro de la elipse. La clasificación utiliza la ecuación original.\n\n\n\n\n\nLa Figura 1 muestra los primeros 5,000 puntos. La estimación utiliza la muestra completa."
+  },
+  {
+    "objectID": "simulacion.html#convergencia",
+    "href": "simulacion.html#convergencia",
+    "title": "Área con Monte Carlo",
+    "section": "Convergencia",
+    "text": "Convergencia\nPara comparar tamaños de muestra, usamos prefijos de una misma muestra reproducible. La suma acumulada permite saber cuántos puntos han caído dentro tras cada lanzamiento.\n\ntamanos = np.unique(np.round(np.logspace(2, np.log10(N_PUNTOS), 16)).astype(int))\ncuenta_acumulada = np.cumsum(dentro)\nestimaciones = AREA_CUADRADO * cuenta_acumulada[tamanos-1] / tamanos\nerrores = np.abs(estimaciones - AREA_EXACTA)\nprint(\"n | área estimada | error absoluto\")\nfor n, estimacion, error in zip(tamanos, estimaciones, errores):\n    print(f\"{n:6d} | {estimacion:.6f} | {error:.6f}\")\n\nn | área estimada | error absoluto\n   100 | 8.500000 | 2.216815\n   166 | 8.283133 | 1.999947\n   276 | 7.336957 | 1.053771\n   457 | 7.166302 | 0.883117\n   759 | 7.213439 | 0.930253\n  1260 | 7.142857 | 0.859672\n  2091 | 6.671449 | 0.388264\n  3471 | 6.835206 | 0.552021\n  5762 | 6.651336 | 0.368151\n  9564 | 6.417294 | 0.134109\n 15874 | 6.395678 | 0.112493\n 26348 | 6.379991 | 0.096806\n 43734 | 6.362898 | 0.079713\n 72593 | 6.301916 | 0.018731\n120493 | 6.231275 | 0.051910\n200000 | 6.261000 | 0.022185\n\n\n\nfig, axs = plt.subplots(1, 2, figsize=(11, 4.2))\naxs[0].semilogx(tamanos, estimaciones, \"o-\", color=\"#116c73\", label=\"Estimación\")\naxs[0].axhline(AREA_EXACTA, color=\"#c44841\", linestyle=\"--\", label=\"$2\\\\pi$\")\naxs[0].set(xlabel=\"Número de puntos\", ylabel=\"Área estimada\", title=\"Estimación acumulada\")\naxs[0].legend()\naxs[0].grid(alpha=0.25)\n# Un error exactamente cero no puede representarse en un eje logarítmico.\npositivos = errores &gt; 0\naxs[1].loglog(tamanos[positivos], errores[positivos], \"o-\", color=\"#116c73\", label=\"Error absoluto\")\naxs[1].loglog(tamanos, 3/np.sqrt(tamanos), \"--\", color=\"#c96b31\",\n             label=\"Referencia proporcional a $1/\\\\sqrt{n}$\")\naxs[1].set(xlabel=\"Número de puntos\", ylabel=\"Error absoluto\", title=\"Convergencia con fluctuaciones\")\naxs[1].legend(fontsize=8)\naxs[1].grid(alpha=0.25)\nfig.tight_layout()\nfig.savefig(\"figuras/monte-carlo-convergencia.png\", dpi=180)\nplt.show()\n\n\n\n\n\n\n\nFigura 2: Izquierda: estimación acumulada y área exacta. Derecha: error absoluto frente al número de puntos. Las fluctuaciones son propias del muestreo aleatorio.\n\n\n\n\n\nLa Figura 2 permite comparar el resultado con el área exacta. El error no tiene por qué bajar en cada punto de la gráfica. La referencia inversa a la raíz del tamaño muestral indica la escala de fluctuaciones, no una igualdad ni una garantía de monotonía para esta realización."
+  },
+  {
+    "objectID": "simulacion.html#comprobaciones-y-registro-reproducible",
+    "href": "simulacion.html#comprobaciones-y-registro-reproducible",
+    "title": "Área con Monte Carlo",
+    "section": "Comprobaciones y registro reproducible",
+    "text": "Comprobaciones y registro reproducible\n\nassert len(px) == N_PUNTOS and len(py) == N_PUNTOS\nassert 0 &lt; area_estimada &lt; AREA_CUADRADO\nassert np.isclose(estimaciones[-1], area_estimada)\nassert np.isclose(np.linalg.det(R), 1)\n# Prueba de reproducibilidad: mismos puntos con la misma semilla.\nrepeticion = np.random.default_rng(SEMILLA)\nassert np.array_equal(px, repeticion.uniform(-SEMILADO, SEMILADO, N_PUNTOS))\nassert np.array_equal(py, repeticion.uniform(-SEMILADO, SEMILADO, N_PUNTOS))\nregistro = {\n    \"equipo\": 1, \"semilla\": SEMILLA, \"n_puntos\": N_PUNTOS,\n    \"area_exacta\": AREA_EXACTA, \"area_estimada\": float(area_estimada),\n    \"error_absoluto\": float(error_absoluto), \"error_relativo\": float(error_relativo),\n    \"puntos_curva\": N_CURVA, \"error_rotacion\": float(error_rotacion),\n    \"error_lugar_geometrico\": float(error_focal)\n}\nPath(\"verificacion/resultados.json\").write_text(json.dumps(registro, indent=2), encoding=\"utf-8\")\nprint(\"Reproducibilidad y registro: correctos\")\n\nReproducibilidad y registro: correctos"
+  },
+  {
+    "objectID": "simulacion.html#referencia-de-clase",
+    "href": "simulacion.html#referencia-de-clase",
+    "title": "Área con Monte Carlo",
+    "section": "Referencia de clase",
+    "text": "Referencia de clase\nSe utilizaron los ejemplos de Monte Carlo, convergencia y documentación de simulaciones y la conservación del área por rotación."
+  },
+  {
+    "objectID": "analisis.html",
+    "href": "analisis.html",
+    "title": "Análisis algebraico",
+    "section": "",
+    "text": "La ecuación asignada al equipo 1 es\n\\[7x^2-6\\sqrt{3}\\,xy+13y^2-16=0.\\]\nPara localizar los ejes de la elipse, buscamos un giro que elimine el producto \\(xy\\). Conservamos los radicales y el ángulo exactos hasta pasar a las gráficas."
+  },
+  {
+    "objectID": "analisis.html#funciones-del-proyecto",
+    "href": "analisis.html#funciones-del-proyecto",
+    "title": "Análisis algebraico",
+    "section": "Funciones del proyecto",
+    "text": "Funciones del proyecto\nEl módulo funciones.py extrae los coeficientes de la ecuación y calcula el tipo de cónica, el ángulo y la matriz de rotación. Sus funciones se reutilizan en el análisis y en las gráficas.\n\n\nfunciones.py\n\n\"\"\"Herramientas para clasificar, rotar y representar cónicas en el plano.\n\nLa clasificación por discriminante identifica el tipo de la parte cuadrática;\nno distingue por sí sola todos los posibles casos degenerados.\nLos ángulos de este archivo se expresan en RADIANES.\n\"\"\"\nimport numpy as np\nimport sympy as sp\n\nx, y, u, v = sp.symbols(\"x y u v\", real=True)\n\n\ndef validar_coeficientes(A, B, C):\n    \"\"\"Valida coeficientes numéricos reales y una parte cuadrática no nula.\"\"\"\n    for valor in (A, B, C):\n        if isinstance(valor, bool) or not isinstance(valor, (int, float, sp.Expr)):\n            raise TypeError(\"Los coeficientes deben ser números reales\")\n        try:\n            numero = float(valor)\n        except (TypeError, ValueError):\n            raise TypeError(\"Los coeficientes deben ser números reales\")\n        if not np.isfinite(numero):\n            raise ValueError(\"Los coeficientes deben ser finitos\")\n    if all(sp.sympify(valor).is_zero for valor in (A, B, C)):\n        raise ValueError(\"A, B y C no pueden ser cero simultáneamente\")\n\n\ndef coeficientes(expresion):\n    \"\"\"Extrae A, B, C, D, E, F de un polinomio de grado dos en x e y.\"\"\"\n    P = sp.Poly(sp.expand(expresion), x, y)\n    if P.total_degree() != 2:\n        raise ValueError(\"La expresión debe ser un polinomio de grado dos\")\n    monomios = [x**2, x*y, y**2, x, y, 1]\n    return [P.coeff_monomial(m) for m in monomios]\n\n\ndef clasificar_conica(A, B, C):\n    \"\"\"Regresa el tipo según B**2 - 4*A*C, para coeficientes reales.\"\"\"\n    validar_coeficientes(A, B, C)\n    discriminante = sp.simplify(B**2 - 4*A*C)\n    if discriminante &lt; 0:\n        return \"elipse\"\n    elif discriminante.is_zero:\n        return \"parábola\"\n    else:\n        return \"hipérbola\"\n\n\ndef angulo_rotacion(A, B, C):\n    \"\"\"Ángulo en radianes que elimina xy. Conserva las entradas exactas.\"\"\"\n    validar_coeficientes(A, B, C)\n    if sp.sympify(B).is_zero:\n        return sp.Integer(0)\n    if sp.simplify(A-C).is_zero:\n        return sp.pi / 4\n    return sp.atan(sp.sympify(B) / (A-C)) / 2\n\n\ndef matriz_rotacion(theta):\n    \"\"\"Matriz numérica 2 x 2 para un ángulo real theta en radianes.\"\"\"\n    try:\n        t = float(theta)\n    except (TypeError, ValueError):\n        raise TypeError(\"theta debe ser un ángulo real en radianes\")\n    if not np.isfinite(t):\n        raise ValueError(\"theta debe ser finito\")\n    return np.array([[np.cos(t), -np.sin(t)],\n                     [np.sin(t), np.cos(t)]])\n\n\ndef rotar_ecuacion(expresion, theta):\n    \"\"\"Sustituye simultáneamente x e y por las coordenadas rotadas u y v.\"\"\"\n    return sp.simplify(sp.expand(expresion.subs({\n        x: u*sp.cos(theta) - v*sp.sin(theta),\n        y: u*sp.sin(theta) + v*sp.cos(theta)\n    }, simultaneous=True)))\n\n\ndef a_xy(punto, theta):\n    \"\"\"Convierte un punto (u, v) a (x, y), conservando valores exactos.\"\"\"\n    if len(punto) != 2:\n        raise ValueError(\"El punto debe tener dos coordenadas\")\n    R = sp.Matrix([[sp.cos(theta), -sp.sin(theta)],\n                   [sp.sin(theta), sp.cos(theta)]])\n    return tuple(sp.simplify(R * sp.Matrix(punto)))\n\n\ndef plano_cartesiano(ax, limite=3):\n    \"\"\"Prepara ejes en el origen, con igual escala y cuadrícula.\"\"\"\n    ax.spines[\"left\"].set_position(\"zero\")\n    ax.spines[\"bottom\"].set_position(\"zero\")\n    ax.spines[\"right\"].set_visible(False)\n    ax.spines[\"top\"].set_visible(False)\n    ax.set_xlim(-limite, limite)\n    ax.set_ylim(-limite, limite)\n    ax.set_aspect(\"equal\")\n    ax.grid(True, alpha=0.25)\n    ax.set_xlabel(\"x\", loc=\"right\")\n    ax.set_ylabel(\"y\", loc=\"top\", rotation=0)\n    return ax\n\nLa clasificación por discriminante identifica el tipo de la parte cuadrática. La forma canónica permite comprobar después si la curva tiene puntos reales o es degenerada."
+  },
+  {
+    "objectID": "analisis.html#pruebas-antes-de-estudiar-nuestra-cónica",
+    "href": "analisis.html#pruebas-antes-de-estudiar-nuestra-cónica",
+    "title": "Análisis algebraico",
+    "section": "Pruebas antes de estudiar nuestra cónica",
+    "text": "Pruebas antes de estudiar nuestra cónica\nLas pruebas usan otras ecuaciones, como pide la clase. Se revisan los tres tipos, la presencia de coeficientes nulos válidos, los casos del ángulo, la extracción de coeficientes y los datos inválidos.\n\nimport numpy as np\nimport sympy as sp\nfrom funciones import (x, y, u, v, coeficientes, clasificar_conica,\n                       angulo_rotacion, rotar_ecuacion, matriz_rotacion, a_xy)\n\nassert clasificar_conica(1, 0, 1) == \"elipse\"\nassert clasificar_conica(1, 0, 0) == \"parábola\"  # x² - y = 0\nassert clasificar_conica(1.0, 2.0, 1.0) == \"parábola\"\nassert clasificar_conica(1, 0, -1) == \"hipérbola\"\nassert clasificar_conica(0, 1, 0) == \"hipérbola\"  # xy = 4 es válida\nassert angulo_rotacion(1, 0, 2) == 0\nassert angulo_rotacion(5, -6, 5) == sp.pi / 4\nassert coeficientes(2*x**2 + 3*x*y + 4*y**2 + 5*x + 6*y + 7) == [2, 3, 4, 5, 6, 7]\n\n# Un caso con A diferente de C: la rotación debe eliminar uv.\nangulo_prueba = angulo_rotacion(3, 2, 1)\nprueba_rotada = rotar_ecuacion(3*x**2 + 2*x*y + y**2 - 1, angulo_prueba)\nassert sp.expand(prueba_rotada).coeff(u, 1).coeff(v, 1) == 0\nR_prueba = matriz_rotacion(sp.pi / 4)\nassert np.allclose(R_prueba.T @ R_prueba, np.eye(2))\nassert np.isclose(np.linalg.det(R_prueba), 1)\nassert a_xy((1, 0), 0) == (1, 0)\n\ntry:\n    clasificar_conica(0, 0, 0)\nexcept ValueError:\n    print(\"Validación de parte cuadrática nula: correcta\")\nelse:\n    raise AssertionError(\"Faltó rechazar A = B = C = 0\")\n\ntry:\n    angulo_rotacion(\"texto\", 1, 2)\nexcept TypeError:\n    print(\"Validación de tipos: correcta\")\nelse:\n    raise AssertionError(\"Faltó rechazar el texto\")\n\nprint(\"Todas las pruebas de las funciones pasaron\")\n\nValidación de parte cuadrática nula: correcta\nValidación de tipos: correcta\nTodas las pruebas de las funciones pasaron\n\n\nLos calentamientos del libro expresan el ángulo en grados. El módulo del proyecto lo devuelve en radianes. Para mostrar grados utilizamos sp.deg(), sin cambiar la unidad que reciben las funciones trigonométricas."
+  },
+  {
+    "objectID": "analisis.html#clasificación",
+    "href": "analisis.html#clasificación",
+    "title": "Análisis algebraico",
+    "section": "Clasificación",
+    "text": "Clasificación\n\nfrom datos import ecuacion\n\nA, B, C, D, E, F = coeficientes(ecuacion)\ndiscriminante = sp.simplify(B**2 - 4*A*C)\ntipo = clasificar_conica(A, B, C)\nprint(\"Coeficientes:\", (A, B, C, D, E, F))\nprint(\"Discriminante:\", discriminante)\nprint(\"Clasificación:\", tipo)\n\nCoeficientes: (7, -6*sqrt(3), 13, 0, 0, -16)\nDiscriminante: -256\nClasificación: elipse\n\n\nLos coeficientes son\n\\[A=7,\\quad B=-6\\sqrt{3},\\quad C=13,\\quad D=E=0,\\quad F=-16.\\]\nPor tanto,\n\\[\\Delta=B^2-4AC=108-364=-256&lt;0.\\]\nEl signo negativo identifica la familia de las elipses. Más adelante, los dos semiejes positivos confirman que la elipse es real."
+  },
+  {
+    "objectID": "analisis.html#estrategia-del-ángulo",
+    "href": "analisis.html#estrategia-del-ángulo",
+    "title": "Análisis algebraico",
+    "section": "Estrategia del ángulo",
+    "text": "Estrategia del ángulo\nEn nuestra cónica se cumple que el término cruzado está presente y los coeficientes de los cuadrados son diferentes. Aplicamos el caso general:\n\\[\\tan(2\\theta)=\\frac{B}{A-C}\n=\\frac{-6\\sqrt{3}}{7-13}=\\sqrt{3}.\\]\nElegimos\n\\[\\theta=\\frac12\\arctan(\\sqrt{3})=\\frac{\\pi}{6}=30^\\circ.\\]\nEl denominador vale \\(-6\\), así que podemos usar la arcotangente sin dividir entre cero.\n\ntheta = angulo_rotacion(A, B, C)\nprint(\"Ángulo exacto (radianes):\", theta)\nprint(\"Ángulo (grados):\", sp.deg(theta))\n\nÁngulo exacto (radianes): pi/6\nÁngulo (grados): 30"
+  },
+  {
+    "objectID": "analisis.html#rotación-de-ejes",
+    "href": "analisis.html#rotación-de-ejes",
+    "title": "Análisis algebraico",
+    "section": "Rotación de ejes",
+    "text": "Rotación de ejes\nLas ecuaciones vistas en Geometría Analítica son\n\\[x=u\\cos\\theta-v\\sin\\theta,\\qquad\n  y=u\\sin\\theta+v\\cos\\theta.\\]\nPara nuestro ángulo:\n\\[x=\\frac{\\sqrt{3}}2u-\\frac12v,\\qquad\n  y=\\frac12u+\\frac{\\sqrt{3}}2v.\\]\n\nrotada = rotar_ecuacion(ecuacion, theta)\nprint(\"Ecuación rotada:\", rotada, \"= 0\")\nprint(\"Coeficiente de uv:\", sp.expand(rotada).coeff(u, 1).coeff(v, 1))\nassert sp.expand(rotada).coeff(u, 1).coeff(v, 1) == 0\n\nEcuación rotada: 4*u**2 + 16*v**2 - 16 = 0\nCoeficiente de uv: 0\n\n\nLa sustitución elimina el término cruzado y deja\n\\[4u^2+16v^2-16=0.\\]"
+  },
+  {
+    "objectID": "analisis.html#forma-canónica",
+    "href": "analisis.html#forma-canónica",
+    "title": "Análisis algebraico",
+    "section": "Forma canónica",
+    "text": "Forma canónica\nPasamos el término constante al lado derecho y dividimos ambos miembros entre \\(16\\). La ecuación queda\n\\[\\boxed{\\frac{u^2}{4}+v^2=1}.\\]\n\ntermino_derecho = -rotada.subs({u: 0, v: 0})\ncanonica = sp.expand((rotada + termino_derecho) / termino_derecho)\na = sp.sqrt(1 / canonica.coeff(u, 2))\nb = sp.sqrt(1 / canonica.coeff(v, 2))\nc = sp.sqrt(a**2 - b**2)\nexcentricidad = sp.simplify(c/a)\n\nprint(\"Forma canónica:\", canonica, \"= 1\")\nprint(\"Semiejes a, b:\", a, b)\nprint(\"Distancia focal c:\", c)\nprint(\"Excentricidad:\", excentricidad)\nassert sp.expand(rotada - termino_derecho*(canonica - 1)) == 0\n\nForma canónica: u**2/4 + v**2 = 1\nSemiejes a, b: 2 1\nDistancia focal c: sqrt(3)\nExcentricidad: sqrt(3)/2\n\n\nAsí, los semiejes y la excentricidad son\n\\[a=2,\\quad b=1,\\quad c=\\sqrt{a^2-b^2}=\\sqrt{3},\n\\qquad e=\\frac{c}{a}=\\frac{\\sqrt{3}}2.\\]"
+  },
+  {
+    "objectID": "analisis.html#elementos-en-ambos-sistemas-de-coordenadas",
+    "href": "analisis.html#elementos-en-ambos-sistemas-de-coordenadas",
+    "title": "Análisis algebraico",
+    "section": "Elementos en ambos sistemas de coordenadas",
+    "text": "Elementos en ambos sistemas de coordenadas\nEn el sistema canónico, los focos y los vértices están sobre el eje \\(u\\) porque ese semieje mide \\(2\\). Por ejemplo, al girar el vértice \\((2,0)\\) se obtiene \\((2\\cos\\theta,2\\sin\\theta)=(\\sqrt{3},1)\\). Aplicamos el mismo giro a cada punto de la tabla.\n\n\n\n\n\n\n\n\nElemento\nCoordenadas canónicas \\((u,v)\\)\nCoordenadas originales \\((x,y)\\)\n\n\n\n\nCentro\n\\((0,0)\\)\n\\((0,0)\\)\n\n\nVértices\n\\((2,0)\\) y \\((-2,0)\\)\n\\((\\sqrt{3},1)\\) y \\((-\\sqrt{3},-1)\\)\n\n\nCovértices\n\\((0,1)\\) y \\((0,-1)\\)\n\\((-1/2,\\sqrt{3}/2)\\) y \\((1/2,-\\sqrt{3}/2)\\)\n\n\nFocos\n\\((\\sqrt{3},0)\\) y \\((-\\sqrt{3},0)\\)\n\\((3/2,\\sqrt{3}/2)\\) y \\((-3/2,-\\sqrt{3}/2)\\)\n\n\nEje focal\n\\(v=0\\)\n\\(y=x/\\sqrt{3}\\)\n\n\nExcentricidad\n\\(e=\\sqrt{3}/2\\)\nLa misma: no cambia al rotar\n\n\n\n\ncentro = a_xy((0, 0), theta)\nvertices = [a_xy(punto, theta) for punto in [(a, 0), (-a, 0)]]\ncovertices = [a_xy(punto, theta) for punto in [(0, b), (0, -b)]]\nfocos = [a_xy(punto, theta) for punto in [(c, 0), (-c, 0)]]\neje_focal = sp.Eq(y, sp.simplify(sp.tan(theta))*x)\n\nprint(\"Centro:\", centro)\nprint(\"Vértices:\", vertices)\nprint(\"Covértices:\", covertices)\nprint(\"Focos:\", focos)\nprint(\"Eje focal:\", eje_focal)\n\n# Los vértices y covértices pertenecen a la curva. Los focos son interiores.\nfor punto in vertices + covertices:\n    assert sp.simplify(ecuacion.subs({x: punto[0], y: punto[1]})) == 0\nprint(\"Vértices y covértices satisfacen la ecuación original\")\n\nCentro: (0, 0)\nVértices: [(sqrt(3), 1), (-sqrt(3), -1)]\nCovértices: [(-1/2, sqrt(3)/2), (1/2, -sqrt(3)/2)]\nFocos: [(3/2, sqrt(3)/2), (-3/2, -sqrt(3)/2)]\nEje focal: Eq(y, sqrt(3)*x/3)\nVértices y covértices satisfacen la ecuación original"
+  },
+  {
+    "objectID": "analisis.html#relación-con-el-material-de-clase",
+    "href": "analisis.html#relación-con-el-material-de-clase",
+    "title": "Análisis algebraico",
+    "section": "Relación con el material de clase",
+    "text": "Relación con el material de clase\nSe siguieron las secciones de funciones y pruebas, SymPy y rotación de ejes."
+  },
+  {
+    "objectID": "visualizacion.html",
+    "href": "visualizacion.html",
+    "title": "Visualización y comprobaciones",
+    "section": "",
+    "text": "import numpy as np\nimport sympy as sp\nimport matplotlib.pyplot as plt\nimport plotly.graph_objects as go\nfrom pathlib import Path\nfrom datos import (N_CURVA, R, a, b, covertices, focos, focos_num,\n                   funcion, theta, u, v, vertices)\n\nfrom funciones import plano_cartesiano\nPath(\"figuras\").mkdir(exist_ok=True)"
+  },
+  {
+    "objectID": "visualizacion.html#cónica-original-ejes-rotados-y-elementos",
+    "href": "visualizacion.html#cónica-original-ejes-rotados-y-elementos",
+    "title": "Visualización y comprobaciones",
+    "section": "Cónica original, ejes rotados y elementos",
+    "text": "Cónica original, ejes rotados y elementos\nLa curva se dibuja como el nivel cero de su expresión original. La Figura 1 permite ubicar el centro, los vértices, los covértices y los focos.\n\nX, Y = np.meshgrid(np.linspace(-2.7, 2.7, 450),\n                   np.linspace(-2.7, 2.7, 450))\nZ = funcion(X, Y)\nfig, ax = plt.subplots(figsize=(7, 6))\nplano_cartesiano(ax, limite=2.7)\nax.contour(X, Y, Z, levels=[0], colors=\"#116c73\", linewidths=2.4)\nax.plot([], [], color=\"#116c73\", label=\"Cónica original\")\nt_ejes = np.array([-2.5, 2.5])\nangulo = float(theta)\nax.plot(t_ejes*np.cos(angulo), t_ejes*np.sin(angulo), \"--\",\n        color=\"#c96b31\", label=\"Eje u · eje focal\")\nax.plot(-t_ejes*np.sin(angulo), t_ejes*np.cos(angulo), \":\",\n        color=\"#805699\", label=\"Eje v\")\nfor puntos, color, marca, nombre in [\n    (vertices, \"#263d49\", \"o\", \"Vértices\"),\n    (covertices, \"#805699\", \"s\", \"Covértices\"),\n    (focos, \"#c44841\", \"x\", \"Focos\")]:\n    coordenadas = np.array([[float(z) for z in punto] for punto in puntos])\n    ax.scatter(coordenadas[:, 0], coordenadas[:, 1],\n               c=color, marker=marca, s=60, zorder=4, label=nombre)\nax.scatter([0], [0], color=\"black\", s=25, zorder=4, label=\"Centro\")\nax.set_title(\"Equipo 1 · elipse rotada 30°\")\nax.legend(loc=\"upper left\", fontsize=8)\nfig.tight_layout()\nfig.savefig(\"figuras/elipse-elementos.png\", dpi=180)\nplt.show()\n\n\n\n\n\n\n\nFigura 1: Elipse del equipo 1 con sus ejes rotados 30°, vértices, covértices y focos. La escala es igual en ambos ejes.\n\n\n\n\n\nEl eje focal pasa por los dos focos y los vértices. Su inclinación coincide con la rotación calculada en el análisis. La excentricidad se conserva."
+  },
+  {
+    "objectID": "visualizacion.html#de-las-ecuaciones-de-clase-a-una-matriz",
+    "href": "visualizacion.html#de-las-ecuaciones-de-clase-a-una-matriz",
+    "title": "Visualización y comprobaciones",
+    "section": "De las ecuaciones de clase a una matriz",
+    "text": "De las ecuaciones de clase a una matriz\nEl producto de una matriz por un vector se calcula tomando cada fila de la matriz. Por eso las ecuaciones de rotación son exactamente\n\\[\n\\begin{pmatrix}x\\\\y\\end{pmatrix}\n=\n\\underbrace{\\begin{pmatrix}\n\\cos\\theta&-\\sin\\theta\\\\\n\\sin\\theta&\\cos\\theta\n\\end{pmatrix}}_{R(\\theta)}\n\\begin{pmatrix}u\\\\v\\end{pmatrix}\n=\n\\begin{pmatrix}\nu\\cos\\theta-v\\sin\\theta\\\\\nu\\sin\\theta+v\\cos\\theta\n\\end{pmatrix}.\n\\]\nEl símbolo de coordenadas con prima de la clase corresponde aquí a nuestro par canónico: \\(x'=u\\) y \\(y'=v\\). Lo comprobamos simbólicamente:\n\nq = sp.symbols(\"theta\", real=True)\nR_simbolica = sp.Matrix([[sp.cos(q), -sp.sin(q)],\n                         [sp.sin(q), sp.cos(q)]])\nproducto = sp.simplify(R_simbolica * sp.Matrix([u, v]))\nprint(\"Producto general:\")\nsp.pprint(producto)\nprint(\"Matriz exacta para el equipo 1:\")\nsp.pprint(sp.simplify(R_simbolica.subs(q, theta)))\nprint(\"Determinante:\", sp.simplify(R_simbolica.det()))\n\nProducto general:\n⎡u⋅cos(θ) - v⋅sin(θ)⎤\n⎢                   ⎥\n⎣u⋅sin(θ) + v⋅cos(θ)⎦\nMatriz exacta para el equipo 1:\n⎡√3       ⎤\n⎢──   -1/2⎥\n⎢2        ⎥\n⎢         ⎥\n⎢      √3 ⎥\n⎢1/2   ── ⎥\n⎣      2  ⎦\nDeterminante: 1\n\n\nPara esta cónica,\n\\[R(\\pi/6)=\\begin{pmatrix}\\sqrt{3}/2&-1/2\\\\1/2&\\sqrt{3}/2\\end{pmatrix}.\\]"
+  },
+  {
+    "objectID": "visualizacion.html#comprobación-numérica-de-la-rotación",
+    "href": "visualizacion.html#comprobación-numérica-de-la-rotación",
+    "title": "Visualización y comprobaciones",
+    "section": "Comprobación numérica de la rotación",
+    "text": "Comprobación numérica de la rotación\nParametrizamos la elipse canónica y aplicamos el mismo giro:\n\\[u(t)=2\\cos t,\\qquad v(t)=\\sin t,\\qquad 0\\le t\\le2\\pi.\\]\n\nt = np.linspace(0, 2*np.pi, N_CURVA, endpoint=False)\npuntos_uv = np.vstack([float(a)*np.cos(t), float(b)*np.sin(t)])\npuntos_xy = R @ puntos_uv\nfig, ax = plt.subplots(figsize=(7, 5.5))\nplano_cartesiano(ax, limite=2.7)\nax.contour(X, Y, Z, levels=[0], colors=\"#116c73\", linewidths=7, alpha=0.25)\nax.plot([], [], color=\"#116c73\", linewidth=6, alpha=0.3,\n        label=\"Ecuación original\")\nax.plot(puntos_xy[0], puntos_xy[1], \"--\", color=\"#c44841\",\n        label=\"Canónica girada con NumPy\")\nax.set_title(\"La rotación recupera la ecuación original\")\nax.legend(loc=\"upper left\", fontsize=9)\nfig.tight_layout()\nfig.savefig(\"figuras/rotacion-comprobacion.png\", dpi=180)\nplt.show()\n\nresiduo = funcion(puntos_xy[0], puntos_xy[1])\nprint(\"Puntos comprobados:\", N_CURVA)\nprint(\"Error máximo en la ecuación original:\", np.abs(residuo).max())\nprint(\"¿Todos satisfacen la ecuación dentro de tolerancia?\",\n      np.allclose(residuo, 0, atol=1e-12))\nassert np.allclose(residuo, 0, atol=1e-12)\n\n\n\n\n\n\n\nFigura 2: La curva canónica girada con NumPy se superpone a la curva obtenida de la ecuación original.\n\n\n\n\n\nPuntos comprobados: 720\nError máximo en la ecuación original: 1.0658141036401503e-14\n¿Todos satisfacen la ecuación dentro de tolerancia? True\n\n\nLa Figura 2 muestra la coincidencia. El error máximo calculado es 1.066e-14: una diferencia de redondeo numérico. Esto confirma la estrategia del caso general del ángulo, no solo la apariencia de la gráfica. La sustitución simbólica ya había eliminado exactamente el término cruzado."
+  },
+  {
+    "objectID": "visualizacion.html#comprobación-como-lugar-geométrico",
+    "href": "visualizacion.html#comprobación-como-lugar-geométrico",
+    "title": "Visualización y comprobaciones",
+    "section": "Comprobación como lugar geométrico",
+    "text": "Comprobación como lugar geométrico\nPara una elipse, la suma de distancias a los dos focos debe ser constante:\n\\[d(P,F_1)+d(P,F_2)=2a=4.\\]\nUsamos los mismos puntos de la curva girada y las coordenadas originales de los focos. La distancia se obtiene con la norma del vector diferencia.\n\ndistancia_foco_1 = np.linalg.norm(puntos_xy.T - focos_num[0], axis=1)\ndistancia_foco_2 = np.linalg.norm(puntos_xy.T - focos_num[1], axis=1)\nsuma = distancia_foco_1 + distancia_foco_2\nerror_distancia = np.abs(suma - 2*float(a))\nprint(\"Suma mínima:\", suma.min())\nprint(\"Suma máxima:\", suma.max())\nprint(\"Error máximo frente a 2a:\", error_distancia.max())\nassert np.allclose(suma, 2*float(a), atol=1e-12)\n\nSuma mínima: 3.999999999999999\nSuma máxima: 4.000000000000001\nError máximo frente a 2a: 8.881784197001252e-16\n\n\n\nfig, ax = plt.subplots(figsize=(7, 3.8))\nax.plot(np.rad2deg(t), suma, color=\"#116c73\", label=\"Suma calculada\")\nax.axhline(2*float(a), color=\"#c96b31\", linestyle=\"--\", label=\"$2a=4$\")\nax.set_ylim(3.9, 4.1)\nax.set_xlabel(\"Parámetro t (grados)\")\nax.set_ylabel(\"Suma de distancias\")\nax.set_title(\"Comprobación focal en 720 puntos\")\nax.legend()\nax.grid(alpha=0.25)\nfig.tight_layout()\nfig.savefig(\"figuras/comprobacion-focal.png\", dpi=180)\nplt.show()\n\n\n\n\n\n\n\nFigura 3: La suma de distancias a los focos coincide con \\(2a\\) en los puntos de la elipse. La línea discontinua marca el valor teórico.\n\n\n\n\n\nLa Figura 3 y el intervalo numérico de la suma confirman la definición de elipse en todos los puntos muestreados. La diferencia máxima es del orden del redondeo numérico."
+  },
+  {
+    "objectID": "visualizacion.html#escena-3d",
+    "href": "visualizacion.html#escena-3d",
+    "title": "Visualización y comprobaciones",
+    "section": "La cónica como curva de nivel en 3D",
+    "text": "La cónica como curva de nivel en 3D\nA cada punto del plano le asignamos una altura con la ecuación del equipo.\n\\[z=F(x,y)=7x^2-6\\sqrt{3}\\,xy+13y^2-16.\\]\nEl origen queda a una altura de \\(-16\\). Al alejarnos del origen, la superficie sube y atraviesa el plano \\(z=0\\). La línea naranja de la Figura 4 sigue esa intersección. Pulsa Desde arriba para reconocer la elipse de la gráfica 2D y Vista oblicua para volver a ver el corte. También puedes girar la escena arrastrándola u ocultar una superficie pulsando su nombre en la leyenda.\n\n\nVer cómo se construye la escena 3D\n# Cada radio traza una elipse a distinta altura; con radio 1, la altura es cero.\nradios = np.linspace(0, np.sqrt(2), 65)\nangulos = np.linspace(0, 2*np.pi, 181)\nradio, angulo_malla = np.meshgrid(radios, angulos, indexing=\"ij\")\nU = float(a) * radio * np.cos(angulo_malla)\nV = float(b) * radio * np.sin(angulo_malla)\nXs = R[0, 0]*U + R[0, 1]*V\nYs = R[1, 0]*U + R[1, 1]*V\nZs = funcion(Xs, Ys)\n\n# Un cuadrado basta para representar el plano alrededor de la curva.\nXp, Yp = np.meshgrid([-2.9, 2.9], [-2.9, 2.9])\nfigura_3d = go.Figure()\nfigura_3d.add_trace(go.Surface(\n    x=Xs, y=Ys, z=Zs, name=\"Paraboloide\", showlegend=True,\n    colorscale=[[0, \"#14537a\"], [0.5, \"#59a7bc\"], [1, \"#c8ebea\"]],\n    opacity=0.54, showscale=False,\n    hovertemplate=\"Superficie&lt;br&gt;x = %{x:.2f}&lt;br&gt;y = %{y:.2f}&lt;br&gt;z = %{z:.2f}&lt;extra&gt;&lt;/extra&gt;\"\n))\nfigura_3d.add_trace(go.Surface(\n    x=Xp, y=Yp, z=np.zeros_like(Xp), name=\"Plano horizontal\", showlegend=True,\n    colorscale=[[0, \"#b4a7b5\"], [1, \"#b4a7b5\"]],\n    opacity=0.20, showscale=False, hoverinfo=\"skip\"\n))\n# El primer punto se repite al final solo para cerrar el trazo.\nelipse_cerrada = np.column_stack((puntos_xy, puntos_xy[:, 0]))\nfigura_3d.add_trace(go.Scatter3d(\n    x=elipse_cerrada[0], y=elipse_cerrada[1], z=np.zeros(elipse_cerrada.shape[1]),\n    mode=\"lines\", name=\"Elipse\", line=dict(color=\"#cc450c\", width=10),\n    hovertemplate=\"Elipse&lt;br&gt;x = %{x:.2f}&lt;br&gt;y = %{y:.2f}&lt;br&gt;z = 0&lt;extra&gt;&lt;/extra&gt;\"\n))\n\n# La misma proyección ortográfica permite comparar ambas vistas.\ncamara_oblicua = dict(eye=dict(x=1.0, y=-1.65, z=1.05),\n                      up=dict(x=0, y=0, z=1), projection=dict(type=\"orthographic\"))\ncamara_superior = dict(eye=dict(x=0, y=0, z=2.1),\n                       up=dict(x=0, y=1, z=0), projection=dict(type=\"orthographic\"))\neje_horizontal = dict(range=[-3, 3], dtick=1, showbackground=False,\n                      gridcolor=\"#d6e1e5\", zerolinecolor=\"#82939c\")\nfigura_3d.update_layout(\n    title=dict(text=\"Elipse de nivel cero\", x=0.02, xanchor=\"left\", font=dict(size=19)),\n    template=\"plotly_white\", height=515, margin=dict(l=4, r=4, t=96, b=45),\n    font=dict(color=\"#24434b\"), paper_bgcolor=\"white\",\n    scene=dict(xaxis=dict(title=\"x\", **eje_horizontal),\n               yaxis=dict(title=\"y\", **eje_horizontal),\n               zaxis=dict(title=\"z\", range=[-17, 17], dtick=8, showbackground=False,\n                          gridcolor=\"#d6e1e5\"),\n               aspectmode=\"manual\", aspectratio=dict(x=1, y=1, z=0.62),\n               camera=camara_oblicua, dragmode=\"orbit\"),\n    legend=dict(orientation=\"h\", x=0.5, xanchor=\"center\", y=-0.03,\n                yanchor=\"top\", font=dict(size=11)),\n    updatemenus=[dict(type=\"buttons\", direction=\"right\", showactive=False,\n                      x=0.02, xanchor=\"left\", y=1.04, yanchor=\"bottom\",\n                      buttons=[dict(label=\"Vista oblicua\", method=\"relayout\",\n                                    args=[{\"scene.camera\": camara_oblicua}]),\n                               dict(label=\"Desde arriba\", method=\"relayout\",\n                                    args=[{\"scene.camera\": camara_superior}])])]\n)\nopciones = dict(responsive=True, displaylogo=False)\nfigura_3d.write_html(\"figuras/elipse-3d-interactiva.html\",\n                    include_plotlyjs=True, config=opciones)\nfigura_3d.show(config=opciones)\n\n\n\n\n                            \n                                            \n\n\nFigura 4: El paraboloide azul corta el plano horizontal en la elipse naranja. Los ejes \\(x\\) e \\(y\\) tienen la misma escala y la altura \\(z\\) está comprimida para distinguir el corte.\n\n\n\n\nEn la vista superior, el eje mayor forma un ángulo de \\(30^\\circ\\) con el eje \\(x\\). En la vista oblicua, el vértice del paraboloide queda por debajo del plano de corte. Abrir la gráfica 3D en una página independiente."
+  },
+  {
+    "objectID": "visualizacion.html#material-de-clase-utilizado",
+    "href": "visualizacion.html#material-de-clase-utilizado",
+    "title": "Visualización y comprobaciones",
+    "section": "Material de clase utilizado",
+    "text": "Material de clase utilizado\n\nMatplotlib: curvas implícitas, elementos y anotaciones.\nTransformaciones y rotación de ejes.\nGeometría en el espacio: operar, graficar y comprobar.\nVisualización III: curva y superficies en la misma escena."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Atlas de cónicas del equipo 1",
+    "title": "Una elipse rotada 30°",
     "section": "",
-    "text": "Damian, Gael, Juan y Marti\nLa cónica asignada es \\(7x^2-6\\sqrt{3}\\,xy+13y^2-16=0\\)."
+    "text": "\\[7x^2-6\\sqrt{3}\\,xy+13y^2-16=0.\\]\nEl término \\(xy\\) surge al describir la elipse con ejes distintos de sus ejes de simetría. Al girar los ejes \\(30^\\circ\\), desaparece ese término y se pueden leer directamente los dos semiejes.\nExplorar el modelo 3D\nVer cómo se calcula el ángulo\n\n\n\n\n\n\n\n\nFigura 1: Los ejes de simetría y los focos de la elipse en el plano original."
+  },
+  {
+    "objectID": "index.html#la-cónica-del-equipo",
+    "href": "index.html#la-cónica-del-equipo",
+    "title": "Una elipse rotada 30°",
+    "section": "",
+    "text": "\\[7x^2-6\\sqrt{3}\\,xy+13y^2-16=0.\\]\nEl término \\(xy\\) surge al describir la elipse con ejes distintos de sus ejes de simetría. Al girar los ejes \\(30^\\circ\\), desaparece ese término y se pueden leer directamente los dos semiejes.\nExplorar el modelo 3D\nVer cómo se calcula el ángulo"
+  },
+  {
+    "objectID": "index.html#resultados",
+    "href": "index.html#resultados",
+    "title": "Una elipse rotada 30°",
+    "section": "Resultados",
+    "text": "Resultados\n\n\n\nPropiedad\nResultado\n\n\n\n\nClasificación\nElipse real con centro en \\((0,0)\\)\n\n\nDiscriminante\n\\(B^2-4AC=-256\\)\n\n\nRotación de ejes\n\\(\\theta=\\pi/6\\)\n\n\nForma canónica\n\\(u^2/4+v^2=1\\)\n\n\nSemiejes y excentricidad\n\\(a=2\\), \\(b=1\\), \\(e=\\sqrt{3}/2\\)\n\n\nÁrea exacta\n\\(2\\pi\\) unidades cuadradas\n\n\n\nLa visualización comprueba la rotación y la suma de distancias a los focos. La simulación estima el área contando puntos que caen dentro de la elipse y compara esa estimación con el valor exacto."
   }
 ]

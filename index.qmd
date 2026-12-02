@@ -1,7 +1,36 @@
 ---
-title: "Atlas de cónicas del equipo 1"
+title: "Una elipse rotada 30°"
+subtitle: "Equipo 1 · Damian, Gael, Juan y Marti"
+toc: false
 ---
 
-Damian, Gael, Juan y Marti
+:::: {.portada}
+::: {}
+## La cónica del equipo
 
-La cónica asignada es $7x^2-6\sqrt{3}\,xy+13y^2-16=0$.
+$$7x^2-6\sqrt{3}\,xy+13y^2-16=0.$$
+
+El término $xy$ surge al describir la elipse con ejes distintos de sus ejes de simetría. Al girar los ejes $30^\circ$, desaparece ese término y se pueden leer directamente los dos semiejes.
+
+[Explorar el modelo 3D](figuras/elipse-3d-interactiva.html){.boton-escena}
+
+[Ver cómo se calcula el ángulo](analisis.qmd)
+:::
+
+::: {}
+![Los ejes de simetría y los focos de la elipse en el plano original.](figuras/elipse-elementos.png){#fig-portada}
+:::
+::::
+
+## Resultados
+
+| Propiedad | Resultado |
+|---|---|
+| Clasificación | Elipse real con centro en $(0,0)$ |
+| Discriminante | $B^2-4AC=-256$ |
+| Rotación de ejes | $\theta=\pi/6$ |
+| Forma canónica | $u^2/4+v^2=1$ |
+| Semiejes y excentricidad | $a=2$, $b=1$, $e=\sqrt{3}/2$ |
+| Área exacta | $2\pi$ unidades cuadradas |
+
+La [visualización](visualizacion.qmd) comprueba la rotación y la suma de distancias a los focos. La [simulación](simulacion.qmd) estima el área contando puntos que caen dentro de la elipse y compara esa estimación con el valor exacto.
