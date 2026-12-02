@@ -1,0 +1,7 @@
+---
+title: "Atlas de cónicas del equipo 1"
+---
+
+Damian, Gael, Juan y Marti
+
+La cónica asignada es $7x^2-6\sqrt{3}\,xy+13y^2-16=0$.
