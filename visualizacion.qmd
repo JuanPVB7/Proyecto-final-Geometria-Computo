@@ -1,0 +1,261 @@
+---
+title: "Visualización y comprobaciones"
+subtitle: "Geometría de la elipse y su intersección en tres dimensiones"
+jupyter: python3
+---
+
+```{python}
+import numpy as np
+import sympy as sp
+import matplotlib.pyplot as plt
+import plotly.graph_objects as go
+from pathlib import Path
+from datos import (N_CURVA, R, a, b, covertices, focos, focos_num,
+                   funcion, theta, u, v, vertices)
+
+from funciones import plano_cartesiano
+Path("figuras").mkdir(exist_ok=True)
+```
+
+## Cónica original, ejes rotados y elementos
+
+La curva se dibuja como el nivel cero de su expresión original. La
+@fig-elementos permite ubicar el centro, los vértices, los covértices y los focos.
+
+```{python}
+#| label: fig-elementos
+#| fig-cap: "Elipse del equipo 1 con sus ejes rotados 30°, vértices, covértices y focos. La escala es igual en ambos ejes."
+X, Y = np.meshgrid(np.linspace(-2.7, 2.7, 450),
+                   np.linspace(-2.7, 2.7, 450))
+Z = funcion(X, Y)
+fig, ax = plt.subplots(figsize=(7, 6))
+plano_cartesiano(ax, limite=2.7)
+ax.contour(X, Y, Z, levels=[0], colors="#116c73", linewidths=2.4)
+ax.plot([], [], color="#116c73", label="Cónica original")
+t_ejes = np.array([-2.5, 2.5])
+angulo = float(theta)
+ax.plot(t_ejes*np.cos(angulo), t_ejes*np.sin(angulo), "--",
+        color="#c96b31", label="Eje u · eje focal")
+ax.plot(-t_ejes*np.sin(angulo), t_ejes*np.cos(angulo), ":",
+        color="#805699", label="Eje v")
+for puntos, color, marca, nombre in [
+    (vertices, "#263d49", "o", "Vértices"),
+    (covertices, "#805699", "s", "Covértices"),
+    (focos, "#c44841", "x", "Focos")]:
+    coordenadas = np.array([[float(z) for z in punto] for punto in puntos])
+    ax.scatter(coordenadas[:, 0], coordenadas[:, 1],
+               c=color, marker=marca, s=60, zorder=4, label=nombre)
+ax.scatter([0], [0], color="black", s=25, zorder=4, label="Centro")
+ax.set_title("Equipo 1 · elipse rotada 30°")
+ax.legend(loc="upper left", fontsize=8)
+fig.tight_layout()
+fig.savefig("figuras/elipse-elementos.png", dpi=180)
+plt.show()
+```
+
+El eje focal pasa por los dos focos y los vértices. Su inclinación coincide
+con la rotación calculada en el análisis. La excentricidad se conserva.
+
+## De las ecuaciones de clase a una matriz
+
+El producto de una matriz por un vector se calcula tomando cada fila de
+la matriz. Por eso las ecuaciones de rotación son exactamente
+
+$$
+\begin{pmatrix}x\\y\end{pmatrix}
+=
+\underbrace{\begin{pmatrix}
+\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta
+\end{pmatrix}}_{R(\theta)}
+\begin{pmatrix}u\\v\end{pmatrix}
+=
+\begin{pmatrix}
+u\cos\theta-v\sin\theta\\
+u\sin\theta+v\cos\theta
+\end{pmatrix}.
+$$
+
+El símbolo de coordenadas con prima de la clase corresponde aquí a
+nuestro par canónico: $x'=u$ y $y'=v$. Lo comprobamos simbólicamente:
+
+```{python}
+q = sp.symbols("theta", real=True)
+R_simbolica = sp.Matrix([[sp.cos(q), -sp.sin(q)],
+                         [sp.sin(q), sp.cos(q)]])
+producto = sp.simplify(R_simbolica * sp.Matrix([u, v]))
+print("Producto general:")
+sp.pprint(producto)
+print("Matriz exacta para el equipo 1:")
+sp.pprint(sp.simplify(R_simbolica.subs(q, theta)))
+print("Determinante:", sp.simplify(R_simbolica.det()))
+```
+
+Para esta cónica,
+
+$$R(\pi/6)=\begin{pmatrix}\sqrt{3}/2&-1/2\\1/2&\sqrt{3}/2\end{pmatrix}.$$
+
+## Comprobación numérica de la rotación
+
+Parametrizamos la elipse canónica y aplicamos el mismo giro:
+
+$$u(t)=2\cos t,\qquad v(t)=\sin t,\qquad 0\le t\le2\pi.$$
+
+```{python}
+#| label: fig-rotacion
+#| fig-cap: "La curva canónica girada con NumPy se superpone a la curva obtenida de la ecuación original."
+t = np.linspace(0, 2*np.pi, N_CURVA, endpoint=False)
+puntos_uv = np.vstack([float(a)*np.cos(t), float(b)*np.sin(t)])
+puntos_xy = R @ puntos_uv
+fig, ax = plt.subplots(figsize=(7, 5.5))
+plano_cartesiano(ax, limite=2.7)
+ax.contour(X, Y, Z, levels=[0], colors="#116c73", linewidths=7, alpha=0.25)
+ax.plot([], [], color="#116c73", linewidth=6, alpha=0.3,
+        label="Ecuación original")
+ax.plot(puntos_xy[0], puntos_xy[1], "--", color="#c44841",
+        label="Canónica girada con NumPy")
+ax.set_title("La rotación recupera la ecuación original")
+ax.legend(loc="upper left", fontsize=9)
+fig.tight_layout()
+fig.savefig("figuras/rotacion-comprobacion.png", dpi=180)
+plt.show()
+
+residuo = funcion(puntos_xy[0], puntos_xy[1])
+print("Puntos comprobados:", N_CURVA)
+print("Error máximo en la ecuación original:", np.abs(residuo).max())
+print("¿Todos satisfacen la ecuación dentro de tolerancia?",
+      np.allclose(residuo, 0, atol=1e-12))
+assert np.allclose(residuo, 0, atol=1e-12)
+```
+
+La @fig-rotacion muestra la coincidencia. El error máximo calculado es
+`{python} f"{np.max(np.abs(residuo)):.3e}"`: una diferencia de redondeo numérico.
+Esto confirma la estrategia del caso general del ángulo, no solo la
+apariencia de la gráfica. La sustitución simbólica ya había eliminado
+exactamente el término cruzado.
+
+## Comprobación como lugar geométrico
+
+Para una elipse, la suma de distancias a los dos focos debe ser constante:
+
+$$d(P,F_1)+d(P,F_2)=2a=4.$$
+
+Usamos los mismos puntos de la curva girada y las coordenadas originales
+de los focos. La distancia se obtiene con la norma del vector diferencia.
+
+```{python}
+distancia_foco_1 = np.linalg.norm(puntos_xy.T - focos_num[0], axis=1)
+distancia_foco_2 = np.linalg.norm(puntos_xy.T - focos_num[1], axis=1)
+suma = distancia_foco_1 + distancia_foco_2
+error_distancia = np.abs(suma - 2*float(a))
+print("Suma mínima:", suma.min())
+print("Suma máxima:", suma.max())
+print("Error máximo frente a 2a:", error_distancia.max())
+assert np.allclose(suma, 2*float(a), atol=1e-12)
+```
+
+```{python}
+#| label: fig-focos
+#| fig-cap: "La suma de distancias a los focos coincide con $2a$ en los puntos de la elipse. La línea discontinua marca el valor teórico."
+fig, ax = plt.subplots(figsize=(7, 3.8))
+ax.plot(np.rad2deg(t), suma, color="#116c73", label="Suma calculada")
+ax.axhline(2*float(a), color="#c96b31", linestyle="--", label="$2a=4$")
+ax.set_ylim(3.9, 4.1)
+ax.set_xlabel("Parámetro t (grados)")
+ax.set_ylabel("Suma de distancias")
+ax.set_title("Comprobación focal en 720 puntos")
+ax.legend()
+ax.grid(alpha=0.25)
+fig.tight_layout()
+fig.savefig("figuras/comprobacion-focal.png", dpi=180)
+plt.show()
+```
+
+La @fig-focos y el intervalo numérico de la suma confirman la definición
+de elipse en todos los puntos muestreados. La diferencia máxima es del orden del redondeo numérico.
+
+## La cónica como curva de nivel en 3D {#escena-3d}
+
+A cada punto del plano le asignamos una altura con la ecuación del equipo.
+
+$$z=F(x,y)=7x^2-6\sqrt{3}\,xy+13y^2-16.$$
+
+El origen queda a una altura de $-16$. Al alejarnos del origen, la superficie sube y atraviesa el plano $z=0$. La línea naranja de la @fig-interactiva sigue esa intersección. Pulsa **Desde arriba** para reconocer la elipse de la gráfica 2D y **Vista oblicua** para volver a ver el corte. También puedes girar la escena arrastrándola u ocultar una superficie pulsando su nombre en la leyenda.
+
+```{python}
+#| label: fig-interactiva
+#| fig-cap: "El paraboloide azul corta el plano horizontal en la elipse naranja. Los ejes $x$ e $y$ tienen la misma escala y la altura $z$ está comprimida para distinguir el corte."
+#| code-fold: true
+#| code-summary: "Ver cómo se construye la escena 3D"
+# Cada radio traza una elipse a distinta altura; con radio 1, la altura es cero.
+radios = np.linspace(0, np.sqrt(2), 65)
+angulos = np.linspace(0, 2*np.pi, 181)
+radio, angulo_malla = np.meshgrid(radios, angulos, indexing="ij")
+U = float(a) * radio * np.cos(angulo_malla)
+V = float(b) * radio * np.sin(angulo_malla)
+Xs = R[0, 0]*U + R[0, 1]*V
+Ys = R[1, 0]*U + R[1, 1]*V
+Zs = funcion(Xs, Ys)
+
+# Un cuadrado basta para representar el plano alrededor de la curva.
+Xp, Yp = np.meshgrid([-2.9, 2.9], [-2.9, 2.9])
+figura_3d = go.Figure()
+figura_3d.add_trace(go.Surface(
+    x=Xs, y=Ys, z=Zs, name="Paraboloide", showlegend=True,
+    colorscale=[[0, "#14537a"], [0.5, "#59a7bc"], [1, "#c8ebea"]],
+    opacity=0.54, showscale=False,
+    hovertemplate="Superficie<br>x = %{x:.2f}<br>y = %{y:.2f}<br>z = %{z:.2f}<extra></extra>"
+))
+figura_3d.add_trace(go.Surface(
+    x=Xp, y=Yp, z=np.zeros_like(Xp), name="Plano horizontal", showlegend=True,
+    colorscale=[[0, "#b4a7b5"], [1, "#b4a7b5"]],
+    opacity=0.20, showscale=False, hoverinfo="skip"
+))
+# El primer punto se repite al final solo para cerrar el trazo.
+elipse_cerrada = np.column_stack((puntos_xy, puntos_xy[:, 0]))
+figura_3d.add_trace(go.Scatter3d(
+    x=elipse_cerrada[0], y=elipse_cerrada[1], z=np.zeros(elipse_cerrada.shape[1]),
+    mode="lines", name="Elipse", line=dict(color="#cc450c", width=10),
+    hovertemplate="Elipse<br>x = %{x:.2f}<br>y = %{y:.2f}<br>z = 0<extra></extra>"
+))
+
+# La misma proyección ortográfica permite comparar ambas vistas.
+camara_oblicua = dict(eye=dict(x=1.0, y=-1.65, z=1.05),
+                      up=dict(x=0, y=0, z=1), projection=dict(type="orthographic"))
+camara_superior = dict(eye=dict(x=0, y=0, z=2.1),
+                       up=dict(x=0, y=1, z=0), projection=dict(type="orthographic"))
+eje_horizontal = dict(range=[-3, 3], dtick=1, showbackground=False,
+                      gridcolor="#d6e1e5", zerolinecolor="#82939c")
+figura_3d.update_layout(
+    title=dict(text="Elipse de nivel cero", x=0.02, xanchor="left", font=dict(size=19)),
+    template="plotly_white", height=515, margin=dict(l=4, r=4, t=96, b=45),
+    font=dict(color="#24434b"), paper_bgcolor="white",
+    scene=dict(xaxis=dict(title="x", **eje_horizontal),
+               yaxis=dict(title="y", **eje_horizontal),
+               zaxis=dict(title="z", range=[-17, 17], dtick=8, showbackground=False,
+                          gridcolor="#d6e1e5"),
+               aspectmode="manual", aspectratio=dict(x=1, y=1, z=0.62),
+               camera=camara_oblicua, dragmode="orbit"),
+    legend=dict(orientation="h", x=0.5, xanchor="center", y=-0.03,
+                yanchor="top", font=dict(size=11)),
+    updatemenus=[dict(type="buttons", direction="right", showactive=False,
+                      x=0.02, xanchor="left", y=1.04, yanchor="bottom",
+                      buttons=[dict(label="Vista oblicua", method="relayout",
+                                    args=[{"scene.camera": camara_oblicua}]),
+                               dict(label="Desde arriba", method="relayout",
+                                    args=[{"scene.camera": camara_superior}])])]
+)
+opciones = dict(responsive=True, displaylogo=False)
+figura_3d.write_html("figuras/elipse-3d-interactiva.html",
+                    include_plotlyjs=True, config=opciones)
+figura_3d.show(config=opciones)
+```
+
+En la vista superior, el eje mayor forma un ángulo de $30^\circ$ con el eje $x$. En la vista oblicua, el vértice del paraboloide queda por debajo del plano de corte. [Abrir la gráfica 3D en una página independiente](figuras/elipse-3d-interactiva.html).
+
+## Material de clase utilizado
+
+- [Matplotlib: curvas implícitas, elementos y anotaciones](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_visualizacion.html).
+- [Transformaciones y rotación de ejes](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_transformaciones.html).
+- [Geometría en el espacio: operar, graficar y comprobar](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_geometria_espacio.html).
+- [Visualización III: curva y superficies en la misma escena](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_visualizacion3d.html).
