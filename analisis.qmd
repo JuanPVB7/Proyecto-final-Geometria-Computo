@@ -1,0 +1,209 @@
+---
+title: "Análisis algebraico"
+subtitle: "Funciones, pruebas y resultados exactos"
+jupyter: python3
+---
+
+La ecuación asignada al equipo 1 es
+
+$$7x^2-6\sqrt{3}\,xy+13y^2-16=0.$$
+
+Para localizar los ejes de la elipse, buscamos un giro que elimine el producto
+$xy$. Conservamos los radicales y el ángulo exactos hasta pasar a las gráficas.
+
+## Funciones del proyecto
+
+El módulo `funciones.py` extrae los coeficientes de la ecuación y calcula el
+tipo de cónica, el ángulo y la matriz de rotación. Sus funciones se reutilizan
+en el análisis y en las gráficas.
+
+```{.python filename="funciones.py"}
+{{< include funciones.py >}}
+```
+
+La clasificación por discriminante identifica el tipo de la parte cuadrática.
+La forma canónica permite comprobar después si la curva tiene puntos reales o es degenerada.
+
+## Pruebas antes de estudiar nuestra cónica
+
+Las pruebas usan otras ecuaciones, como pide la clase. Se revisan los tres
+tipos, la presencia de coeficientes nulos válidos, los casos del ángulo,
+la extracción de coeficientes y los datos inválidos.
+
+```{python}
+import numpy as np
+import sympy as sp
+from funciones import (x, y, u, v, coeficientes, clasificar_conica,
+                       angulo_rotacion, rotar_ecuacion, matriz_rotacion, a_xy)
+
+assert clasificar_conica(1, 0, 1) == "elipse"
+assert clasificar_conica(1, 0, 0) == "parábola"  # x² - y = 0
+assert clasificar_conica(1.0, 2.0, 1.0) == "parábola"
+assert clasificar_conica(1, 0, -1) == "hipérbola"
+assert clasificar_conica(0, 1, 0) == "hipérbola"  # xy = 4 es válida
+assert angulo_rotacion(1, 0, 2) == 0
+assert angulo_rotacion(5, -6, 5) == sp.pi / 4
+assert coeficientes(2*x**2 + 3*x*y + 4*y**2 + 5*x + 6*y + 7) == [2, 3, 4, 5, 6, 7]
+
+# Un caso con A diferente de C: la rotación debe eliminar uv.
+angulo_prueba = angulo_rotacion(3, 2, 1)
+prueba_rotada = rotar_ecuacion(3*x**2 + 2*x*y + y**2 - 1, angulo_prueba)
+assert sp.expand(prueba_rotada).coeff(u, 1).coeff(v, 1) == 0
+R_prueba = matriz_rotacion(sp.pi / 4)
+assert np.allclose(R_prueba.T @ R_prueba, np.eye(2))
+assert np.isclose(np.linalg.det(R_prueba), 1)
+assert a_xy((1, 0), 0) == (1, 0)
+
+try:
+    clasificar_conica(0, 0, 0)
+except ValueError:
+    print("Validación de parte cuadrática nula: correcta")
+else:
+    raise AssertionError("Faltó rechazar A = B = C = 0")
+
+try:
+    angulo_rotacion("texto", 1, 2)
+except TypeError:
+    print("Validación de tipos: correcta")
+else:
+    raise AssertionError("Faltó rechazar el texto")
+
+print("Todas las pruebas de las funciones pasaron")
+```
+
+Los calentamientos del libro expresan el ángulo en grados. El módulo del proyecto lo devuelve en radianes. Para mostrar grados utilizamos
+`sp.deg()`, sin cambiar la unidad que reciben las funciones trigonométricas.
+
+## Clasificación
+
+```{python}
+from datos import ecuacion
+
+A, B, C, D, E, F = coeficientes(ecuacion)
+discriminante = sp.simplify(B**2 - 4*A*C)
+tipo = clasificar_conica(A, B, C)
+print("Coeficientes:", (A, B, C, D, E, F))
+print("Discriminante:", discriminante)
+print("Clasificación:", tipo)
+```
+
+Los coeficientes son
+
+$$A=7,\quad B=-6\sqrt{3},\quad C=13,\quad D=E=0,\quad F=-16.$$
+
+Por tanto,
+
+$$\Delta=B^2-4AC=108-364=-256<0.$$
+
+El signo negativo identifica la familia de las elipses. Más adelante, los dos semiejes positivos confirman que la elipse es real.
+
+## Estrategia del ángulo
+
+En nuestra cónica se cumple que el término cruzado está presente y los
+coeficientes de los cuadrados son diferentes. Aplicamos el caso general:
+
+$$\tan(2\theta)=\frac{B}{A-C}
+ =\frac{-6\sqrt{3}}{7-13}=\sqrt{3}.$$
+
+Elegimos
+
+$$\theta=\frac12\arctan(\sqrt{3})=\frac{\pi}{6}=30^\circ.$$
+
+El denominador vale $-6$, así que podemos usar la arcotangente sin dividir entre cero.
+
+```{python}
+theta = angulo_rotacion(A, B, C)
+print("Ángulo exacto (radianes):", theta)
+print("Ángulo (grados):", sp.deg(theta))
+```
+
+## Rotación de ejes
+
+Las ecuaciones vistas en Geometría Analítica son
+
+$$x=u\cos\theta-v\sin\theta,\qquad
+  y=u\sin\theta+v\cos\theta.$$
+
+Para nuestro ángulo:
+
+$$x=\frac{\sqrt{3}}2u-\frac12v,\qquad
+  y=\frac12u+\frac{\sqrt{3}}2v.$$
+
+```{python}
+rotada = rotar_ecuacion(ecuacion, theta)
+print("Ecuación rotada:", rotada, "= 0")
+print("Coeficiente de uv:", sp.expand(rotada).coeff(u, 1).coeff(v, 1))
+assert sp.expand(rotada).coeff(u, 1).coeff(v, 1) == 0
+```
+
+La sustitución elimina el término cruzado y deja
+
+$$4u^2+16v^2-16=0.$$
+
+## Forma canónica
+
+Pasamos el término constante al lado derecho y dividimos ambos miembros entre $16$. La ecuación queda
+
+$$\boxed{\frac{u^2}{4}+v^2=1}.$$
+
+```{python}
+termino_derecho = -rotada.subs({u: 0, v: 0})
+canonica = sp.expand((rotada + termino_derecho) / termino_derecho)
+a = sp.sqrt(1 / canonica.coeff(u, 2))
+b = sp.sqrt(1 / canonica.coeff(v, 2))
+c = sp.sqrt(a**2 - b**2)
+excentricidad = sp.simplify(c/a)
+
+print("Forma canónica:", canonica, "= 1")
+print("Semiejes a, b:", a, b)
+print("Distancia focal c:", c)
+print("Excentricidad:", excentricidad)
+assert sp.expand(rotada - termino_derecho*(canonica - 1)) == 0
+```
+
+Así, los semiejes y la excentricidad son
+
+$$a=2,\quad b=1,\quad c=\sqrt{a^2-b^2}=\sqrt{3},
+\qquad e=\frac{c}{a}=\frac{\sqrt{3}}2.$$
+
+## Elementos en ambos sistemas de coordenadas
+
+En el sistema canónico, los focos y los vértices están sobre el eje $u$
+porque ese semieje mide $2$. Por ejemplo, al girar el vértice $(2,0)$ se
+obtiene $(2\cos\theta,2\sin\theta)=(\sqrt{3},1)$. Aplicamos el mismo
+giro a cada punto de la tabla.
+
+| Elemento | Coordenadas canónicas $(u,v)$ | Coordenadas originales $(x,y)$ |
+|---|---|---|
+| Centro | $(0,0)$ | $(0,0)$ |
+| Vértices | $(2,0)$ y $(-2,0)$ | $(\sqrt{3},1)$ y $(-\sqrt{3},-1)$ |
+| Covértices | $(0,1)$ y $(0,-1)$ | $(-1/2,\sqrt{3}/2)$ y $(1/2,-\sqrt{3}/2)$ |
+| Focos | $(\sqrt{3},0)$ y $(-\sqrt{3},0)$ | $(3/2,\sqrt{3}/2)$ y $(-3/2,-\sqrt{3}/2)$ |
+| Eje focal | $v=0$ | $y=x/\sqrt{3}$ |
+| Excentricidad | $e=\sqrt{3}/2$ | La misma: no cambia al rotar |
+
+```{python}
+centro = a_xy((0, 0), theta)
+vertices = [a_xy(punto, theta) for punto in [(a, 0), (-a, 0)]]
+covertices = [a_xy(punto, theta) for punto in [(0, b), (0, -b)]]
+focos = [a_xy(punto, theta) for punto in [(c, 0), (-c, 0)]]
+eje_focal = sp.Eq(y, sp.simplify(sp.tan(theta))*x)
+
+print("Centro:", centro)
+print("Vértices:", vertices)
+print("Covértices:", covertices)
+print("Focos:", focos)
+print("Eje focal:", eje_focal)
+
+# Los vértices y covértices pertenecen a la curva. Los focos son interiores.
+for punto in vertices + covertices:
+    assert sp.simplify(ecuacion.subs({x: punto[0], y: punto[1]})) == 0
+print("Vértices y covértices satisfacen la ecuación original")
+```
+
+## Relación con el material de clase
+
+Se siguieron las secciones de
+[funciones y pruebas](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_funciones.html),
+[SymPy](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_sympy.html)
+y [rotación de ejes](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_transformaciones.html#conexión-con-geometría-analítica-rotación-de-ejes).
