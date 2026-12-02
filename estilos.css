@@ -1,0 +1,19 @@
+:root { --ink: #153c41; --teal: #075f64; --bs-link-color: #075f64; }
+body { color: #253b40; font-family: "Source Sans 3", "Helvetica Neue", sans-serif; }
+.navbar { background: #173e42; }
+.navbar .navbar-brand, .navbar .navbar-nav .nav-link, .navbar .navbar-title {color: #fff;}
+.navbar .navbar-nav .nav-link.active, .navbar .navbar-nav .nav-link:focus, .navbar .navbar-nav .nav-link:hover {color: white; text-decoration: underline; text-underline-offset: .35em;}
+h1.title {font-family: Georgia, serif; letter-spacing: -.035em; font-size: clamp(2.2rem, 5vw, 3.7rem); line-height: 1.05;}
+h1,h2,h3 { color: var(--ink); }
+.subtitle { color: #436269; }
+main {line-height: 1.65;}
+.boton-escena {display: inline-block; background: var(--teal); color: #fff; padding: .52rem 1rem; border-radius: .3rem; font-weight: 600; text-decoration: none;}
+.boton-escena:hover, .boton-escena:focus {color: #fff; background: #12464b; text-decoration: underline;}
+.portada {display:grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); gap: 1.25rem; align-items: center; padding: 1.2rem 0;}
+.portada h2 {margin-top:0;}
+.portada figure { margin: 0; }
+.portada img {max-width:100%; height:auto;}
+.figure-caption, figcaption {color:#445c61;}
+pre.sourceCode {border-left: 3px solid #aecfca;}
+.table {font-size:.97rem;}
+@media (max-width:780px) { .portada {grid-template-columns:1fr;} }
