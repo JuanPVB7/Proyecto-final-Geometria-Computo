@@ -26,10 +26,10 @@ Con `{python} f"{resultados['n_puntos']:,}"` puntos y la semilla `{python} resul
 
 | Integrante | Parte del proyecto |
 |---|---|
-| Damian | Configuración del sitio, portada y funciones para clasificar y rotar la cónica. |
-| Gael | Cálculo del ángulo de rotación, la forma canónica y los elementos de la elipse. |
-| Juan | Gráficas 2D y 3D y comprobación de la rotación y las distancias a los focos. |
-| Marti | Estimación del área con Monte Carlo, análisis del error y conclusiones. |
+| Héctor Damian Cuesta Lora | Configuración del sitio, portada y funciones para clasificar y rotar la cónica. |
+| Gael Alejandro Bonifacio Moran | Cálculo del ángulo de rotación, la forma canónica y los elementos de la elipse. |
+| Juan Pablo Baldovinos | Gráficas 2D y 3D y comprobación de la rotación y las distancias a los focos. |
+| Jose Marti Sanchez Jimenez | Estimación del área con Monte Carlo, análisis del error y conclusiones. |
 
 ## Referencias del Taller de Cómputo
 - [Consigna y rúbrica del proyecto integrador](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_proyecto_integrador.html).

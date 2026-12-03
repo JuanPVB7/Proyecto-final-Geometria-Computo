@@ -1,6 +1,6 @@
 # Atlas de cónicas del equipo 1
 
-Damian, Gael, Juan y Marti · Taller de Cómputo y Geometría Analítica.
+Héctor Damian Cuesta Lora, Juan Pablo Baldovinos, Jose Marti Sanchez Jimenez y Gael Alejandro Bonifacio Moran · Taller de Cómputo y Geometría Analítica.
 
 El sitio estudia la elipse $7x^2-6\sqrt{3}\,xy+13y^2-16=0$. Incluye los cálculos simbólicos, las funciones y sus pruebas, las comprobaciones geométricas, un modelo interactivo en tres dimensiones y la simulación del área.
 
