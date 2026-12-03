@@ -4,14 +4,14 @@
     "href": "conclusiones.html",
     "title": "Conclusiones y referencias",
     "section": "",
-    "text": "En los ejes originales, el término \\(xy\\) dificulta reconocer los semiejes. En los ejes girados, la ecuación \\(u^2/4+v^2=1\\) muestra que la distancia del centro al vértice mayor es \\(2\\) y al covértice es \\(1\\). Al transformar los puntos al sistema original, la elipse recupera la inclinación de \\(30^\\circ\\).\nLa suma de distancias a sus dos focos vale \\(2a=4\\). En los puntos muestreados, la desviación máxima fue de 8.88e-16, compatible con el redondeo numérico. La escena 3D permite reconocer la misma curva allí donde la superficie alcanza la altura \\(z=0\\)."
+    "text": "En los ejes originales, el término \\(xy\\) dificulta reconocer los semiejes. En los ejes girados, la ecuación \\(u^2/4+v^2=1\\) muestra que la distancia del centro al vértice mayor es \\(2\\) y al covértice es \\(1\\). Al transformar los puntos al sistema original, la elipse recupera la inclinación de \\(30^\\circ\\).\nLa suma de distancias a sus dos focos vale \\(2a=4\\). En los puntos muestreados, la desviación máxima fue de 8.88e-16, compatible con el redondeo numérico. La escena 3D permite reconocer la misma curva allí donde la superficie alcanza la altura \\(lz=0\\)."
   },
   {
     "objectID": "conclusiones.html#lo-que-explica-la-rotación",
     "href": "conclusiones.html#lo-que-explica-la-rotación",
     "title": "Conclusiones y referencias",
     "section": "",
-    "text": "En los ejes originales, el término \\(xy\\) dificulta reconocer los semiejes. En los ejes girados, la ecuación \\(u^2/4+v^2=1\\) muestra que la distancia del centro al vértice mayor es \\(2\\) y al covértice es \\(1\\). Al transformar los puntos al sistema original, la elipse recupera la inclinación de \\(30^\\circ\\).\nLa suma de distancias a sus dos focos vale \\(2a=4\\). En los puntos muestreados, la desviación máxima fue de 8.88e-16, compatible con el redondeo numérico. La escena 3D permite reconocer la misma curva allí donde la superficie alcanza la altura \\(z=0\\)."
+    "text": "En los ejes originales, el término \\(xy\\) dificulta reconocer los semiejes. En los ejes girados, la ecuación \\(u^2/4+v^2=1\\) muestra que la distancia del centro al vértice mayor es \\(2\\) y al covértice es \\(1\\). Al transformar los puntos al sistema original, la elipse recupera la inclinación de \\(30^\\circ\\).\nLa suma de distancias a sus dos focos vale \\(2a=4\\). En los puntos muestreados, la desviación máxima fue de 8.88e-16, compatible con el redondeo numérico. La escena 3D permite reconocer la misma curva allí donde la superficie alcanza la altura \\(lz=0\\)."
   },
   {
     "objectID": "conclusiones.html#lo-que-mide-la-simulación",
@@ -25,7 +25,7 @@
     "href": "conclusiones.html#trabajo-asignado-por-integrante",
     "title": "Conclusiones y referencias",
     "section": "Trabajo asignado por integrante",
-    "text": "Trabajo asignado por integrante\n\n\n\n\n\n\n\nIntegrante\nParte del proyecto\n\n\n\n\nDamian\nConfiguración del sitio, portada y funciones para clasificar y rotar la cónica.\n\n\nGael\nCálculo del ángulo de rotación, la forma canónica y los elementos de la elipse.\n\n\nJuan\nGráficas 2D y 3D y comprobación de la rotación y las distancias a los focos.\n\n\nMarti\nEstimación del área con Monte Carlo, análisis del error y conclusiones."
+    "text": "Trabajo asignado por integrante\n\n\n\n\n\n\n\nIntegrante\nParte del proyecto\n\n\n\n\nHéctor Damian Cuesta Lora\nConfiguración del sitio, portada y funciones para clasificar y rotar la cónica.\n\n\nGael Alejandro Bonifacio Moran\nCálculo del ángulo de rotación, la forma canónica y los elementos de la elipse.\n\n\nJuan Pablo Valdovinos\nGráficas 2D y 3D y comprobación de la rotación y las distancias a los focos.\n\n\nJose Marti Sanchez Jimenez\nEstimación del área con Monte Carlo, análisis del error y conclusiones."
   },
   {
     "objectID": "conclusiones.html#referencias-del-taller-de-cómputo",
