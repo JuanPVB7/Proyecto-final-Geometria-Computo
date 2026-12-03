@@ -19,8 +19,3 @@ El orden de ejecución está en `_quarto.yml`. Visualización genera las figuras
 - `index.qmd` y `conclusiones.qmd` reúnen los resultados, las referencias y la declaración sobre IA.
 - `docs/` contiene el sitio para GitHub Pages. Las gráficas y los resultados se generan al ejecutar el proyecto.
 
-## Publicación
-
-Suban el código y la carpeta `docs/` al repositorio del equipo. En **Settings → Pages**, elijan **Deploy from a branch**, rama `main` y carpeta `/docs`. Comprueben desde el enlace público que abre la escena 3D.
-
-[Consigna y rúbrica del curso](https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_proyecto_integrador.html)
